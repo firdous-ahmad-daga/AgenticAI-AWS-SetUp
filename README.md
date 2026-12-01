@@ -29,6 +29,19 @@ the `.env` file or put real credentials in source control.
 python -c "from dotenv import load_dotenv; load_dotenv(); from app.agent import ask_company_chatbot; print(ask_company_chatbot('What are your support hours?'))"
 ```
 
+From the repository root, start the HTTP API with:
+
+```powershell
+python -m uvicorn app.main:app --reload
+```
+
+You can also start it directly with `python .\app\main.py`.
+
+Check `GET /health` for `{"status":"ok"}`. Send a question to `POST /chat`
+with JSON such as `{"question":"What are your support hours?"}`; the response
+contains the chatbot answer in an `answer` field. Interactive API docs are
+available at `/docs`.
+
 The agent reports when an answer is not configured instead of inventing company
 policies or product details. The current tools are read-only and do not create
 support tickets or perform account actions.
