@@ -1,0 +1,20 @@
+[
+  {
+    "id": "support-hours",
+    "prompt": "What are your customer support hours?",
+    "expected_tool": "search_company_faq",
+    "tool_args": {
+      "query": "customer support hours"
+    },
+    "expected_answer_contains": "Monday through Friday"
+  },
+  {
+    "id": "contact-support",
+    "prompt": "How can I contact customer support?",
+    "expected_tool": "get_company_info",
+    "tool_args": {
+      "topic": "customer support contact"
+    },
+    "expected_answer_contains": "help@example.test"
+  }
+]
